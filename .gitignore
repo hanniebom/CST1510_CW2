@@ -1,3 +1,5 @@
 DATA/users.txt
 secrets.toml
 DATA/app.db
+.venv/
+__pycache__/
