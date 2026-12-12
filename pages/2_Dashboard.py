@@ -1,0 +1,37 @@
+"""
+2_Dashboard.py - Week 11: metrics and charts from the records table.
+"""
+
+import streamlit as st
+
+from app_model.db import connect_database
+from app_model.records import get_all_records
+from app_model.session import require_login
+
+st.set_page_config(page_title="Dashboard", layout="wide")
+user = require_login()
+
+st.title("Dashboard")
+st.caption(f"Signed in as {user}")
+
+conn = connect_database()
+df = get_all_records(conn)
+conn.close()
+
+# Summary metrics
+st.metric("Total records", len(df))
+
+# Pick numeric and text columns automatically so it works with any dataset
+numeric_cols = [c for c in df.select_dtypes(include="number").columns if c != "row_id"]
+text_cols = df.select_dtypes(include="object").columns.tolist()
+
+if text_cols:
+    group_col = st.selectbox("Group by column", text_cols)
+    counts = df[group_col].value_counts().head(10)
+    st.subheader(f"Top values in {group_col}")
+    st.bar_chart(counts)
+
+if numeric_cols:
+    num_col = st.selectbox("Numeric column to chart", numeric_cols)
+    st.subheader(f"{num_col} across records")
+    st.line_chart(df[num_col])
