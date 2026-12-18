@@ -1,4 +1,4 @@
-country,continent,cases,deaths,recovered,tests,population,active
+Country,Continent,Cases,Deaths,Recovered,Tests,Population,Active
 Afghanistan,Asia,234174,7996,211080,1390730,40754388,15098
 Albania,Europe,334863,3605,330233,1941032,2866374,1025
 Algeria,Africa,272010,6881,183061,230960,45350148,82068
