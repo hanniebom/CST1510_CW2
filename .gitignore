@@ -3,3 +3,4 @@ secrets.toml
 DATA/app.db
 .venv/
 __pycache__/
+.pytest_cache/
