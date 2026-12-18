@@ -15,6 +15,19 @@ st.set_page_config(page_title="COVID-19 Data App", layout="wide")
 conn = connect_database()
 create_user_table(conn)
 
+from pathlib import Path
+import sqlite3
+from app_model.records import count_records, load_csv
+
+raw_csv = Path(__file__).parent / "DATA" / "raw.csv"
+try:
+    has_rows = count_records(conn) > 0
+except sqlite3.OperationalError:
+    has_rows = False
+if not has_rows and raw_csv.exists():
+    load_csv(conn, raw_csv)
+
+
 user = current_user()
 
 if user is not None:
