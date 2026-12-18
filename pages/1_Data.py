@@ -19,7 +19,8 @@ conn = connect_database()
 columns = get_columns(conn)
 col1, col2 = st.columns([1, 2])
 with col1:
-    column = st.selectbox("Search column", columns)
+    column = st.selectbox("Search column", columns, format_func=str.capitalize)
+
 with col2:
     query = st.text_input("Contains text")
 
