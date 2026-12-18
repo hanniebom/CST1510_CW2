@@ -1,7 +1,6 @@
 """
 2_Dashboard.py - Week 11: metrics and charts from the records table.
 """
-
 import pandas as pd
 import streamlit as st
 
