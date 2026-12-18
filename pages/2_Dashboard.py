@@ -33,7 +33,7 @@ if text_cols and numeric_cols:
     group_col = st.selectbox("Group by column", text_cols)
     sum_col = st.selectbox("Value to sum", numeric_cols)
     totals = df.groupby(group_col)[sum_col].sum().sort_values(ascending=False).head(10)
-    st.subheader(f"Top 10 in {group_col} by {sum_col}")
+    st.subheader(f"Top values in {group_col}")
     st.bar_chart(totals)
 
 if numeric_cols:
