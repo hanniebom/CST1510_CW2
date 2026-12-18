@@ -1,6 +1,8 @@
 """
 2_Dashboard.py - Week 11: metrics and charts from the records table.
 """
+
+import pandas as pd
 import streamlit as st
 
 from app_model.db import connect_database
@@ -20,9 +22,13 @@ conn.close()
 # Summary metrics
 st.metric("Total records", len(df))
 
+for col in ["cases", "deaths", "recovered", "tests", "population", "active"]:
+    if col in df.columns:
+        df[col] = pd.to_numeric(df[col], errors="coerce")
+
 # Pick numeric and text columns automatically so it works with any dataset
 numeric_cols = [c for c in df.select_dtypes(include="number").columns if c != "row_id"]
-text_cols = df.select_dtypes(include="object").columns.tolist()
+text_cols = [c for c in df.columns if c not in numeric_cols and c != "row_id"]
 
 if text_cols and numeric_cols:
     group_col = st.selectbox("Group by column", text_cols)
