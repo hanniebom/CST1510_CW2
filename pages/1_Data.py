@@ -29,6 +29,6 @@ else:
     df = get_all_records(conn)
 
 st.write(f"Showing **{len(df)}** rows.")
-st.dataframe(df, use_container_width=True, hide_index=True)
+st.dataframe(df, use_container_width=True, hide_index=True, height=(len(df) + 1) * 35 + 3)
 
 conn.close()
